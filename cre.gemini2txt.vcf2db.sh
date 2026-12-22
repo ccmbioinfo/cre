@@ -59,6 +59,15 @@ else
     noncoding_scores="00 as noncoding_scores"
 fi
 
+if [[ "$type" == 'wes.mosaic' ]]
+then
+    c4r_deep_exome_counts="c4r_deep_wes_counts as C4R_deep_WES_counts, \
+        c4r_deep_wes_samples as C4R_deep_WES_samples"
+else
+    c4r_deep_exome_counts="00 as C4R_deep_WES_counts, \
+        00 as C4R_deep_WES_samples"
+fi
+
 sQuery="select \
         chrom as Chrom,\
         start+1 as Pos,\
@@ -101,6 +110,7 @@ sQuery="select \
         uce_100bp as UCE_100bp, uce_200bp as UCE_200bp, \
         $noncoding_anno, \
         gts, \
+        $c4r_deep_exome_counts, \
         c4r_wes_counts as C4R_WES_counts, \
         c4r_wes_samples as C4R_WES_samples,"
 

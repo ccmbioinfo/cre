@@ -454,6 +454,11 @@ select_and_write2 <- function(variants, samples, prefix, type)
         noncoding_scores <- c()
         wgs_counts <- c()
         }
+    if (type == 'wes.mosaic'){
+        deep_wes_counts <- c("C4R_deep_WES_counts", "C4R_deep_WES_samples")
+    } else {
+        deep_wes_counts <- c()
+    }
     variants <- variants[c(c("Position", "UCSC_Link", "GNOMAD_Link", "Ref", "Alt"),
                           paste0("Zygosity.", samples),
                           c("Gene"),
@@ -464,6 +469,7 @@ select_and_write2 <- function(variants, samples, prefix, type)
                             "Orphanet", "Clinvar",
                             "C4R_WES_counts", "C4R_WES_samples"), 
                            wgs_counts, 
+                           deep_wes_counts,
                            c("HGMD_id", "HGMD_gene", "HGMD_tag", "HGMD_ref",
                             "Gnomad_af_grpmax", "Gnomad_af", "Gnomad_ac", "Gnomad_hom","Gnomad_male_ac","Gnomad_fafmax_faf95_max", "Gnomad_filter",
                             "Ensembl_transcript_id", "AA_position", "Exon", "Protein_domains", "rsIDs",
